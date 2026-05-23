@@ -1,0 +1,180 @@
+:root {
+  color-scheme: dark;
+  --bg-deep: #12040a;
+  --bg-mid: #2b0c18;
+  --ink: #fff5ef;
+  --red-hot: #ff4d57;
+  --rose: #ff8ea1;
+  --acai: #7f2b6d;
+  --gold: #ffcf65;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Gill Sans", "Arial Narrow", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top, rgba(255, 99, 120, 0.25), transparent 34%),
+    linear-gradient(180deg, #240711 0%, #14070d 30%, #080306 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 207, 101, 0.08), transparent 18%),
+    radial-gradient(circle at 80% 12%, rgba(255, 77, 87, 0.14), transparent 24%),
+    radial-gradient(circle at 50% 85%, rgba(127, 43, 109, 0.16), transparent 24%);
+  filter: blur(10px);
+}
+
+body::after {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    transparent 100%
+  );
+  background-size: 100% 6px;
+  mix-blend-mode: screen;
+  opacity: 0.35;
+}
+
+#app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.frame {
+  width: min(1400px, 100%);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4vw, 4.4rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-shadow:
+    0 0 14px rgba(255, 77, 87, 0.5),
+    0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 10px;
+  max-width: 460px;
+  font-size: 0.88rem;
+  color: rgba(255, 245, 239, 0.82);
+}
+
+.controls span {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(32, 10, 20, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.stage-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.12)),
+    #080306;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    inset 0 0 40px rgba(255, 77, 87, 0.08);
+}
+
+#game {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+#game canvas {
+  display: block;
+}
+
+.vignette,
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vignette {
+  background:
+    radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.28) 100%),
+    linear-gradient(90deg, rgba(255, 77, 87, 0.05), transparent 30%, transparent 70%, rgba(255, 207, 101, 0.05));
+}
+
+.scanlines {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0,
+    rgba(255, 255, 255, 0.01) 50%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  background-size: 100% 4px;
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+
+@media (max-width: 900px) {
+  #app {
+    padding: 12px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+  }
+
+  .controls {
+    justify-content: start;
+    max-width: none;
+  }
+}
